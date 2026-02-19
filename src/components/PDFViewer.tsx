@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Document, Page, pdfjs } from 'react-pdf';
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
+import { useState, useEffect } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
 
 // Set worker for react-pdf
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
@@ -21,25 +21,26 @@ const PDFViewer = ({ file, currentPage }: PDFViewerProps) => {
 
   useEffect(() => {
     const updateWidth = () => {
-      const el = document.getElementById('pdf-container');
+      const el = document.getElementById("pdf-container");
       if (el) setContainerWidth(el.clientWidth - 40);
     };
 
     updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
   return (
-    <div id="pdf-container" className="flex-1 h-full overflow-y-auto bg-slate-100 p-4 border-r border-slate-200">
+    <div
+      id="pdf-container"
+      className="flex-1 h-full overflow-y-auto bg-slate-100 p-4 border-r border-slate-200">
       <div className="flex flex-col items-center space-y-4">
         <Document
           file={file}
           onLoadSuccess={onDocumentLoadSuccess}
-          className="shadow-xl"
-        >
-          <Page 
-            pageNumber={currentPage} 
+          className="shadow-xl">
+          <Page
+            pageNumber={currentPage}
             width={containerWidth}
             className="rounded-lg overflow-hidden"
           />

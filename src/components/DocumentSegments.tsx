@@ -1,7 +1,7 @@
-import React from 'react';
-import { Layers, ChevronRight } from 'lucide-react';
-import Card from './ui/Card';
-import Badge from './ui/Badge';
+import React from "react";
+import { Layers, ChevronRight } from "lucide-react";
+import Card from "./ui/Card";
+import Badge from "./ui/Badge";
 
 interface DocumentSegmentsProps {
   segments: any;
@@ -12,7 +12,10 @@ const DocumentSegments: React.FC<DocumentSegmentsProps> = ({ segments, onPageCha
   return (
     <div className="grid grid-cols-1 gap-3">
       {Object.entries(segments).map(([key, segment]: [string, any]) => {
-        const title = key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        const title = key
+          .split("_")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
         const pageRanges = segment.page_ranges;
         const mainStartPage = pageRanges[0]?.start;
 
@@ -20,9 +23,10 @@ const DocumentSegments: React.FC<DocumentSegmentsProps> = ({ segments, onPageCha
           <button
             key={key}
             onClick={() => onPageChange(mainStartPage)}
-            className="group block w-full text-left"
-          >
-            <Card variant="outline" className="p-4 hover:border-blue-400 hover:bg-blue-50/20 transition-all active:scale-[0.98] border-slate-200 shadow-none">
+            className="group block w-full text-left">
+            <Card
+              variant="outline"
+              className="p-4 hover:border-blue-400 hover:bg-blue-50/20 transition-all active:scale-[0.98] border-slate-200 shadow-none">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className="w-10 h-10 rounded-xl bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
@@ -34,10 +38,13 @@ const DocumentSegments: React.FC<DocumentSegmentsProps> = ({ segments, onPageCha
                     </h4>
                     <div className="flex items-center space-x-3">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {pageRanges.length} {pageRanges.length > 1 ? 'sequences' : 'sequence'}
+                        {pageRanges.length} {pageRanges.length > 1 ? "sequences" : "sequence"}
                       </span>
-                      <Badge variant="info" className="text-[10px] lowercase h-4">
-                        pg {pageRanges.map((r: any) => r.start === r.end ? r.start : `${r.start}-${r.end}`).join(', ')}
+                      <Badge
+                        variant="info"
+                        className="text-[10px] lowercase h-4">
+                        pg{" "}
+                        {pageRanges.map((r: any) => (r.start === r.end ? r.start : `${r.start}-${r.end}`)).join(", ")}
                       </Badge>
                     </div>
                   </div>
